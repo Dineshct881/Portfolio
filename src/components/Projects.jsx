@@ -1,0 +1,52 @@
+import Reveal from "./Reveal";
+
+// TODO: replace each "#" with the real project link and GitHub repository.
+const PROJECTS = [
+  
+  {
+    title: "Personal Portfolio Website",
+    text: "A personal website that introduces my work and skills.",
+    tags: ["HTML", "CSS","REACT JS"],
+    live: "#",
+    repo: "#",
+  },
+  {
+    title: "ShopKart-Inspired Demo Website",
+    text: "A demo shopping website inspired by Flipkart's layout.",
+    tags: ["HTML", "CSS"],
+    live: "https://shopkart-iota-nine.vercel.app/",
+    repo: "https://github.com/Dineshct881/shopkart",
+  },
+  {
+    title: "PocketSmart-AI  Intelligent Budget Planner",
+    text: "A simple AI-based application to track expenses, manage money, and plan budgets easily.",
+    tags: ["Python"],
+    live: "https://pocketsmart-ai-jlkl.onrender.com/",
+    repo: "https://github.com/Dineshct881/PocketSmart-AI",
+  },
+];
+
+export default function Projects() {
+  return (
+    <section id="projects" className="section">
+      <div className="wrap">
+        <h2>Projects</h2>
+        <div className="grid g2">
+          {PROJECTS.map((p, i) => (
+            <Reveal key={p.title} delay={i * 90} className="card project">
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+              <ul className="tags" aria-label="Technologies">
+                {p.tags.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+              <div className="btns small">
+                <a className="btn primary" href={p.live}>View Project</a>
+                <a className="btn ghost" href={p.repo}>GitHub</a>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
